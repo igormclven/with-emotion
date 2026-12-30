@@ -15,6 +15,7 @@ const DEFAULTS = {
 
 const Layout = styled.div`
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: ${({ theme }) => theme.space[6]};
   align-items: stretch;
 

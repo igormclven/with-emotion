@@ -33,6 +33,7 @@ const THEME_CODE = [
 
 const Layout = styled.div`
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: ${({ theme }) => theme.space[6]};
   align-items: start;
 
