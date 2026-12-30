@@ -71,7 +71,11 @@ const accentStyles = css`
   position: relative;
   overflow: hidden;
   border-color: var(--color-primary);
-  background-color: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 8%,
+    var(--color-surface)
+  );
 
   &::after {
     content: '';
@@ -111,15 +115,21 @@ export function FoundationsSection() {
         <Stack>
           <DemoCard css={objectStyles}>
             <CardTitle>Object styles</CardTitle>
-            <CardText>Plain JavaScript objects, typed end-to-end by the theme.</CardText>
+            <CardText>
+              Plain JavaScript objects, typed end-to-end by the theme.
+            </CardText>
           </DemoCard>
           <DemoCard css={templateStyles}>
             <CardTitle>Template styles</CardTitle>
-            <CardText>Nested selectors and hover states, written inline.</CardText>
+            <CardText>
+              Nested selectors and hover states, written inline.
+            </CardText>
           </DemoCard>
           <DemoCard css={[objectStyles, accentStyles]}>
             <CardTitle>Composed with arrays</CardTitle>
-            <CardText>Merge shared fragments and one-off overrides without wrappers.</CardText>
+            <CardText>
+              Merge shared fragments and one-off overrides without wrappers.
+            </CardText>
           </DemoCard>
         </Stack>
         <CodeBlock

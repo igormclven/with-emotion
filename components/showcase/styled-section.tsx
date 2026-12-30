@@ -1,7 +1,8 @@
 'use client'
 
-import { css, keyframes, type Theme } from '@emotion/react'
+import { css, type Theme } from '@emotion/react'
 import styled from '@emotion/styled'
+import { bounce } from './keyframes'
 import { Card } from '@/components/ui/card'
 import { CodeBlock } from '@/components/ui/code'
 import { Section } from '@/components/ui/section'
@@ -25,15 +26,6 @@ const STYLED_CODE = [
   '',
   '<Action as="a" href="#styled">Renders as an anchor</Action>',
 ].join('\n')
-
-export const bounce = keyframes`
-  from {
-    transform: scale(1.01);
-  }
-  to {
-    transform: scale(0.99);
-  }
-`
 
 const basicStyles = ({ theme }: { theme: Theme }) => css`
   padding: ${theme.space[3]} ${theme.space[5]};
@@ -88,7 +80,7 @@ const ExtendedBasic = styled(Basic)`
   text-transform: uppercase;
 `
 
-const Action = styled.button`
+const Action = styled.button<{ href?: string }>`
   padding: ${({ theme }) => `${theme.space[3]} ${theme.space[5]}`};
   border: 1px solid ${({ theme }) => theme.colors.borderStrong};
   border-radius: ${({ theme }) => theme.radii.full};
@@ -154,7 +146,10 @@ const TileStage = styled.div`
   overflow: hidden;
   border-radius: ${({ theme }) => theme.radii.md};
   background-color: ${({ theme }) => theme.colors.surfaceMuted};
-  background-image: radial-gradient(var(--color-border-strong) 1px, transparent 1px);
+  background-image: radial-gradient(
+    var(--color-border-strong) 1px,
+    transparent 1px
+  );
   background-size: 14px 14px;
 `
 
@@ -183,7 +178,9 @@ export function StyledSection() {
           <TileStage>
             <Basic>Cool Styles</Basic>
           </TileStage>
-          <TileCaption>Theme-driven colors and offset shadows on a simple styled div.</TileCaption>
+          <TileCaption>
+            Theme-driven colors and offset shadows on a simple styled div.
+          </TileCaption>
         </Tile>
         <Tile>
           <TileTag>css fragments</TileTag>
@@ -192,21 +189,27 @@ export function StyledSection() {
               With <code>:hover</code>.
             </Combined>
           </TileStage>
-          <TileCaption>Shared style functions composed with nested selectors.</TileCaption>
+          <TileCaption>
+            Shared style functions composed with nested selectors.
+          </TileCaption>
         </Tile>
         <Tile>
           <TileTag>styled(Combined) + keyframes</TileTag>
           <TileStage>
             <Animated>Let’s bounce.</Animated>
           </TileStage>
-          <TileCaption>Keyframe animations that respect prefers-reduced-motion.</TileCaption>
+          <TileCaption>
+            Keyframe animations that respect prefers-reduced-motion.
+          </TileCaption>
         </Tile>
         <Tile>
           <TileTag>styled(Basic)</TileTag>
           <TileStage>
             <ExtendedBasic>Extended</ExtendedBasic>
           </TileStage>
-          <TileCaption>Extend an existing styled component and layer on new traits.</TileCaption>
+          <TileCaption>
+            Extend an existing styled component and layer on new traits.
+          </TileCaption>
         </Tile>
         <Tile>
           <TileTag>as prop</TileTag>
@@ -215,18 +218,26 @@ export function StyledSection() {
               Renders as an anchor
             </Action>
           </TileStage>
-          <TileCaption>Keep the styles, change the element that renders them.</TileCaption>
+          <TileCaption>
+            Keep the styles, change the element that renders them.
+          </TileCaption>
         </Tile>
         <Tile>
           <TileTag>shouldForwardProp</TileTag>
           <TileStage>
             <TonePill tone="accent">Accent tone</TonePill>
           </TileStage>
-          <TileCaption>Custom tone stays off the DOM while the style still reads it.</TileCaption>
+          <TileCaption>
+            Custom tone stays off the DOM while the style still reads it.
+          </TileCaption>
         </Tile>
       </TileGrid>
       <CodeRow>
-        <CodeBlock code={STYLED_CODE} label="styled.tsx" aria-label="styled component examples" />
+        <CodeBlock
+          code={STYLED_CODE}
+          label="styled.tsx"
+          aria-label="styled component examples"
+        />
       </CodeRow>
     </Section>
   )

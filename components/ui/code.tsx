@@ -51,7 +51,11 @@ type CodeBlockProps = {
   'aria-label'?: string
 }
 
-export function CodeBlock({ code, label = 'example.tsx', ...rest }: CodeBlockProps) {
+export function CodeBlock({
+  code,
+  label = 'example.tsx',
+  ...rest
+}: CodeBlockProps) {
   return (
     <Frame>
       <Header>
@@ -62,7 +66,10 @@ export function CodeBlock({ code, label = 'example.tsx', ...rest }: CodeBlockPro
         </Dots>
         <span>{label}</span>
       </Header>
-      <Pre tabIndex={0} aria-label={rest['aria-label'] ?? `${label} code sample`}>
+      <Pre
+        tabIndex={0}
+        aria-label={rest['aria-label'] ?? `${label} code sample`}
+      >
         <code>{code}</code>
       </Pre>
     </Frame>

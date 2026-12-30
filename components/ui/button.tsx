@@ -42,39 +42,45 @@ const buttonStyles = ({ theme, $variant = 'primary' }: ButtonStyleProps) => css`
     transform: translateY(0);
   }
 
-  ${$variant === 'primary' &&
-  css`
-    background-color: ${theme.colors.primary};
-    color: ${theme.colors.onPrimary};
+  ${
+    $variant === 'primary' &&
+    css`
+      background-color: ${theme.colors.primary};
+      color: ${theme.colors.onPrimary};
 
-    &:hover {
-      background-color: ${theme.colors.primaryHover};
-      box-shadow: ${theme.shadows.md};
-    }
-  `}
+      &:hover {
+        background-color: ${theme.colors.primaryHover};
+        box-shadow: ${theme.shadows.md};
+      }
+    `
+  }
 
-  ${$variant === 'secondary' &&
-  css`
-    background-color: ${theme.colors.surface};
-    color: ${theme.colors.text};
-    border-color: ${theme.colors.borderStrong};
-
-    &:hover {
-      border-color: ${theme.colors.primary};
-      color: ${theme.colors.primary};
-    }
-  `}
-
-  ${$variant === 'ghost' &&
-  css`
-    background-color: transparent;
-    color: ${theme.colors.textMuted};
-
-    &:hover {
-      background-color: ${theme.colors.surfaceMuted};
+  ${
+    $variant === 'secondary' &&
+    css`
+      background-color: ${theme.colors.surface};
       color: ${theme.colors.text};
-    }
-  `}
+      border-color: ${theme.colors.borderStrong};
+
+      &:hover {
+        border-color: ${theme.colors.primary};
+        color: ${theme.colors.primary};
+      }
+    `
+  }
+
+  ${
+    $variant === 'ghost' &&
+    css`
+      background-color: transparent;
+      color: ${theme.colors.textMuted};
+
+      &:hover {
+        background-color: ${theme.colors.surfaceMuted};
+        color: ${theme.colors.text};
+      }
+    `
+  }
 `
 
 export type ButtonProps = {

@@ -74,8 +74,8 @@ export function SiteFooter() {
           <Blurb>
             <Brand>with-emotion</Brand>
             <Note>
-              A reference showcase of Emotion in the Next.js App Router. Not affiliated with
-              Emotion or Vercel.
+              A reference showcase of Emotion in the Next.js App Router. Not
+              affiliated with Emotion or Vercel.
             </Note>
           </Blurb>
           <Links aria-label="Reference links">

@@ -87,7 +87,11 @@ const Title = styled.h1`
 `
 
 const GradientText = styled.span`
-  background: linear-gradient(120deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(
+    120deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -137,7 +141,11 @@ const CodeColumn = styled.div`
   border-radius: ${({ theme }) => theme.radii.lg};
 `
 
-const FEATURES = ['Server-rendered styles', 'Typed theme tokens', 'Light & dark, zero flash']
+const FEATURES = [
+  'Server-rendered styles',
+  'Typed theme tokens',
+  'Light & dark, zero flash',
+]
 
 export function Hero() {
   return (
@@ -151,9 +159,9 @@ export function Hero() {
               Emotion, at <GradientText>full power.</GradientText>
             </Title>
             <Lead>
-              A living reference for styling React apps with Emotion in the Next.js App Router:
-              server-rendered CSS, typed design tokens, a theme that never flashes, and components
-              that stay fun to write.
+              A living reference for styling React apps with Emotion in the
+              Next.js App Router: server-rendered CSS, typed design tokens, a
+              theme that never flashes, and components that stay fun to write.
             </Lead>
             <Actions>
               <ButtonLink href="#foundations" $variant="primary">

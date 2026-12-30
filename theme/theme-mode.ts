@@ -9,7 +9,10 @@ export function isThemeMode(value: unknown): value is ThemeMode {
   return value === 'light' || value === 'dark' || value === 'system'
 }
 
-export function resolveTheme(mode: ThemeMode, prefersDark: boolean): ResolvedTheme {
+export function resolveTheme(
+  mode: ThemeMode,
+  prefersDark: boolean,
+): ResolvedTheme {
   if (mode === 'system') {
     return prefersDark ? 'dark' : 'light'
   }

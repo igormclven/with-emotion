@@ -1,6 +1,13 @@
 'use client'
 
-import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react'
 import {
   applyThemeToDocument,
   getThemeModeServerSnapshot,
@@ -30,7 +37,11 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({ mode, setMode: setThemeMode }), [mode])
 
-  return <ThemeModeContext.Provider value={value}>{children}</ThemeModeContext.Provider>
+  return (
+    <ThemeModeContext.Provider value={value}>
+      {children}
+    </ThemeModeContext.Provider>
+  )
 }
 
 export function useThemeMode(): ThemeModeContextValue {

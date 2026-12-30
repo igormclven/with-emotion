@@ -117,7 +117,8 @@ const PreviewSurface = styled('div', {
   gap: ${({ theme }) => theme.space[3]};
   min-height: 21rem;
   padding: ${({ $padding }) => `${$padding}px`};
-  border: 1px solid color-mix(in srgb, var(--preview-accent) 48%, var(--color-border));
+  border: 1px solid
+    color-mix(in srgb, var(--preview-accent) 48%, var(--color-border));
   border-radius: ${({ $radius }) => `${$radius}px`};
   background:
     radial-gradient(
@@ -289,8 +290,8 @@ export function PlaygroundSection() {
             <PreviewTag $hue={hue}>$transient props</PreviewTag>
             <PreviewTitle>Styled at runtime.</PreviewTitle>
             <PreviewText>
-              Every control updates typed props on this component. Emotion generates a fresh class
-              name for each combination and swaps it in.
+              Every control updates typed props on this component. Emotion
+              generates a fresh class name for each combination and swaps it in.
             </PreviewText>
             <Readout>
               border-radius: {radius}px · padding: {padding}px · hue: {hue}°

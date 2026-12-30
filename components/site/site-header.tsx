@@ -44,7 +44,11 @@ const BrandMark = styled.span`
   width: 2rem;
   height: 2rem;
   border-radius: 0.6rem;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
   color: #ffffff;
   font-family: ${({ theme }) => theme.fonts.mono};
   font-size: 0.6875rem;
